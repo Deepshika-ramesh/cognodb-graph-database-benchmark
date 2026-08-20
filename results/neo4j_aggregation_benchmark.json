@@ -1,0 +1,23 @@
+{
+  "database": "Neo4j",
+  "configuration": {
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "node_count": {
+      "p50_ms": 3.8171,
+      "p95_ms": 68.8325,
+      "mean_ms": 9.5482,
+      "min_ms": 2.4949,
+      "max_ms": 77.1107
+    },
+    "relationship_type_group_by": {
+      "p50_ms": 87.7872,
+      "p95_ms": 180.4909,
+      "mean_ms": 98.9764,
+      "min_ms": 28.2686,
+      "max_ms": 1110.7467
+    }
+  }
+}

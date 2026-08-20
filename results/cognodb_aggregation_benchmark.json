@@ -1,0 +1,48 @@
+{
+  "database": "CognoDB",
+  "benchmark": "aggregation",
+  "configuration": {
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "methodology": {
+    "node_count": "Count all Person nodes",
+    "relationship_type_group_by": "Group KNOWS relationships by relationship type",
+    "latency_unit": "milliseconds",
+    "measurement": "Client-observed wall-clock latency using time.perf_counter()"
+  },
+  "workloads": [
+    {
+      "workload": "node_count",
+      "warmup_iterations": 20,
+      "measured_iterations": 100,
+      "latency_ms": {
+        "p50": 290.5506,
+        "p95": 393.3787,
+        "mean": 309.0451,
+        "min": 269.1058,
+        "max": 747.0402
+      },
+      "validation": {
+        "node_count": 91489
+      }
+    },
+    {
+      "workload": "relationship_type_group_by",
+      "warmup_iterations": 20,
+      "measured_iterations": 100,
+      "latency_ms": {
+        "p50": 1109.9319,
+        "p95": 1279.3203,
+        "mean": 1111.9887,
+        "min": 960.4753,
+        "max": 1387.33
+      },
+      "validation": {
+        "relationship_counts": {
+          "KNOWS": 200000
+        }
+      }
+    }
+  ]
+}

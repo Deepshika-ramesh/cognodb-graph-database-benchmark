@@ -1,0 +1,90 @@
+{
+  "database": "CognoDB",
+  "benchmark": "concurrent_read_write",
+  "configuration": {
+    "random_seed": 42,
+    "concurrency_levels": [
+      1,
+      10,
+      40
+    ],
+    "operations_per_client": 50,
+    "read_ratio": 0.8,
+    "write_ratio": 0.2,
+    "warmup_operations": 10
+  },
+  "methodology": {
+    "read_operation": "Indexed point lookup by Person.id",
+    "write_operation": "Create temporary BENCHMARK_WRITE relationship",
+    "measurement": "Client-observed wall-clock time using time.perf_counter()",
+    "throughput_definition": "Successful operations divided by total elapsed wall-clock time"
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "operations": {
+        "requested": 50,
+        "completed": 50,
+        "failed": 0,
+        "reads": 40,
+        "writes": 10
+      },
+      "duration_seconds": 15.8407,
+      "throughput": {
+        "successful_operations_per_second": 3.1564,
+        "read_operations_per_second": 2.5251,
+        "write_operations_per_second": 0.6313
+      },
+      "latency_ms": {
+        "mean": 316.7177,
+        "min": 271.4308,
+        "max": 466.1542
+      },
+      "errors": []
+    },
+    {
+      "concurrency": 10,
+      "operations": {
+        "requested": 500,
+        "completed": 500,
+        "failed": 0,
+        "reads": 403,
+        "writes": 97
+      },
+      "duration_seconds": 16.4256,
+      "throughput": {
+        "successful_operations_per_second": 30.4403,
+        "read_operations_per_second": 24.5348,
+        "write_operations_per_second": 5.9054
+      },
+      "latency_ms": {
+        "mean": 326.9574,
+        "min": 267.3186,
+        "max": 1736.049
+      },
+      "errors": []
+    },
+    {
+      "concurrency": 40,
+      "operations": {
+        "requested": 2000,
+        "completed": 2000,
+        "failed": 0,
+        "reads": 1589,
+        "writes": 411
+      },
+      "duration_seconds": 21.5666,
+      "throughput": {
+        "successful_operations_per_second": 92.7359,
+        "read_operations_per_second": 73.6787,
+        "write_operations_per_second": 19.0572
+      },
+      "latency_ms": {
+        "mean": 421.4916,
+        "min": 268.8137,
+        "max": 1695.0577
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "database": "CognoDB",
+  "dataset": {
+    "nodes": 91489,
+    "relationships": 200000
+  },
+  "configuration": {
+    "batch_size": 2000
+  },
+  "timing_seconds": {
+    "node_load": 17.1198,
+    "relationship_load": 43.5133,
+    "total_ingestion": 60.6338
+  },
+  "throughput": {
+    "nodes_per_second": 5344.03,
+    "relationships_per_second": 4596.29,
+    "overall_nodes_per_second": 1508.88,
+    "overall_relationships_per_second": 3298.49
+  },
+  "validation": {
+    "nodes": 91489,
+    "relationships": 200000,
+    "nodes_match": true,
+    "relationships_match": true
+  }
+}

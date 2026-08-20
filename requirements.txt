@@ -1,0 +1,5 @@
+neo4j
+python-dotenv
+pandas
+numpy
+psutil

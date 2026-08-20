@@ -1,0 +1,28 @@
+{
+  "database": "Neo4j",
+  "dataset": {
+    "nodes": 91489,
+    "relationships": 200000
+  },
+  "configuration": {
+    "batch_size": 2000,
+    "uri": "bolt://127.0.0.1:7687"
+  },
+  "timing_seconds": {
+    "node_load": 13.2015,
+    "relationship_load": 37.8128,
+    "total_ingestion": 51.0147
+  },
+  "throughput": {
+    "nodes_per_second": 6930.18,
+    "relationships_per_second": 5289.22,
+    "overall_nodes_per_second": 1793.39,
+    "overall_relationships_per_second": 3920.44
+  },
+  "validation": {
+    "nodes": 91489,
+    "relationships": 200000,
+    "nodes_match": true,
+    "relationships_match": true
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "dataset": {
+    "nodes": 91489,
+    "relationships": 200000
+  },
+  "ingestion": {
+    "node_load": {
+      "cognodb_seconds": 17.1198,
+      "neo4j_seconds": 13.2015,
+      "cognodb_vs_neo4j_ratio": 1.296807181002159
+    },
+    "relationship_load": {
+      "cognodb_seconds": 43.5133,
+      "neo4j_seconds": 37.8128,
+      "cognodb_vs_neo4j_ratio": 1.1507558287140862
+    },
+    "total_ingestion": {
+      "cognodb_seconds": 60.6338,
+      "neo4j_seconds": 51.0147,
+      "cognodb_vs_neo4j_ratio": 1.188555455584371
+    }
+  },
+  "lookups": {
+    "indexed_point_lookup": {
+      "cognodb": {
+        "p50": 317.8464,
+        "p95": 379.2006,
+        "mean": 322.5263,
+        "min": 282.6634,
+        "max": 801.9289
+      },
+      "neo4j": {
+        "p50": 6.5572,
+        "p95": 78.3992,
+        "mean": 20.7234,
+        "min": 3.6467,
+        "max": 83.0511
+      },
+      "p50_ratio_cognodb_vs_neo4j": 48.472884767888736
+    },
+    "non_indexed_filtered_lookup": {
+      "cognodb": {
+        "p50": 502.4301,
+        "p95": 571.1917,
+        "mean": 512.9161,
+        "min": 440.5703,
+        "max": 983.8806
+      },
+      "neo4j": {
+        "p50": 5.6522,
+        "p95": 77.9706,
+        "mean": 17.9929,
+        "min": 3.3332,
+        "max": 81.6255
+      },
+      "p50_ratio_cognodb_vs_neo4j": 88.89106896429709
+    },
+    "label_range_filtered_lookup": {
+      "cognodb": {
+        "p50": 480.9373,
+        "p95": 525.1346,
+        "mean": 479.8966,
+        "min": 424.2878,
+        "max": 594.1627
+      },
+      "neo4j": {
+        "p50": 5.7443,
+        "p95": 79.24,
+        "mean": 20.0591,
+        "min": 3.183,
+        "max": 210.9699
+      },
+      "p50_ratio_cognodb_vs_neo4j": 83.72426579391745
+    }
+  },
+  "read_traversal": {
+    "1-hop": {
+      "cognodb": {
+        "p50": 304.7107,
+        "p95": 409.43,
+        "mean": 319.6181,
+        "min": 285.0096,
+        "max": 479.7079
+      },
+      "neo4j": {
+        "p50": 4.827,
+        "p95": 77.6923,
+        "mean": 16.0949,
+        "min": 2.7341,
+        "max": 82.6478
+      },
+      "p50_ratio_cognodb_vs_neo4j": 63.126310337683854
+    },
+    "2-hop": {
+      "cognodb": {
+        "p50": 318.2719,
+        "p95": 460.4214,
+        "mean": 326.6278,
+        "min": 285.4861,
+        "max": 477.5081
+      },
+      "neo4j": {
+        "p50": 4.5354,
+        "p95": 76.8041,
+        "mean": 13.5363,
+        "min": 3.0862,
+        "max": 84.4212
+      },
+      "p50_ratio_cognodb_vs_neo4j": 70.17504519998236
+    },
+    "3-hop": {
+      "cognodb": {
+        "p50": 440.881,
+        "p95": 1674.3072,
+        "mean": 622.6474,
+        "min": 289.3558,
+        "max": 2370.2249
+      },
+      "neo4j": {
+        "p50": 13.8696,
+        "p95": 118.8524,
+        "mean": 46.0183,
+        "min": 2.7398,
+        "max": 414.1828
+      },
+      "p50_ratio_cognodb_vs_neo4j": 31.7875785891446
+    }
+  },
+  "aggregation": {
+    "node_count": {
+      "cognodb": {
+        "p50": 290.5506,
+        "p95": 393.3787,
+        "mean": 309.0451,
+        "min": 269.1058,
+        "max": 747.0402
+      },
+      "neo4j": {
+        "p50": 3.8171,
+        "p95": 68.8325,
+        "mean": 9.5482,
+        "min": 2.4949,
+        "max": 77.1107
+      },
+      "p50_ratio_cognodb_vs_neo4j": 76.11815252416756
+    },
+    "relationship_type_group_by": {
+      "cognodb": {
+        "p50": 1109.9319,
+        "p95": 1279.3203,
+        "mean": 1111.9887,
+        "min": 960.4753,
+        "max": 1387.33
+      },
+      "neo4j": {
+        "p50": 87.7872,
+        "p95": 180.4909,
+        "mean": 98.9764,
+        "min": 28.2686,
+        "max": 1110.7467
+      },
+      "p50_ratio_cognodb_vs_neo4j": 12.643436628574554
+    }
+  },
+  "mixed_workload": {
+    "1": {
+      "cognodb": {
+        "concurrency": 1,
+        "operations": {
+          "requested": 50,
+          "completed": 50,
+          "failed": 0,
+          "reads": 40,
+          "writes": 10
+        },
+        "duration_seconds": 15.8407,
+        "throughput": {
+          "successful_operations_per_second": 3.1564,
+          "read_operations_per_second": 2.5251,
+          "write_operations_per_second": 0.6313
+        },
+        "latency_ms": {
+          "mean": 316.7177,
+          "min": 271.4308,
+          "max": 466.1542
+        },
+        "errors": []
+      },
+      "neo4j": {
+        "concurrency": 1,
+        "total_operations": 50,
+        "completed": 50,
+        "failed": 0,
+        "reads": 38,
+        "writes": 12,
+        "duration_seconds": 2.5901,
+        "throughput_ops_per_second": 19.3044,
+        "mean_latency_ms": 51.7436,
+        "min_latency_ms": 3.9927,
+        "max_latency_ms": 195.9543
+      },
+      "cognodb_throughput": 3.1564,
+      "neo4j_throughput": 19.3044,
+      "throughput_ratio_cognodb_vs_neo4j": 0.16350676529703073
+    },
+    "10": {
+      "cognodb": {
+        "concurrency": 10,
+        "operations": {
+          "requested": 500,
+          "completed": 500,
+          "failed": 0,
+          "reads": 403,
+          "writes": 97
+        },
+        "duration_seconds": 16.4256,
+        "throughput": {
+          "successful_operations_per_second": 30.4403,
+          "read_operations_per_second": 24.5348,
+          "write_operations_per_second": 5.9054
+        },
+        "latency_ms": {
+          "mean": 326.9574,
+          "min": 267.3186,
+          "max": 1736.049
+        },
+        "errors": []
+      },
+      "neo4j": {
+        "concurrency": 10,
+        "total_operations": 500,
+        "completed": 500,
+        "failed": 0,
+        "reads": 411,
+        "writes": 89,
+        "duration_seconds": 8.4905,
+        "throughput_ops_per_second": 58.8893,
+        "mean_latency_ms": 168.9647,
+        "min_latency_ms": 4.0101,
+        "max_latency_ms": 1989.2812
+      },
+      "cognodb_throughput": 30.4403,
+      "neo4j_throughput": 58.8893,
+      "throughput_ratio_cognodb_vs_neo4j": 0.5169071461199234
+    },
+    "40": {
+      "cognodb": {
+        "concurrency": 40,
+        "operations": {
+          "requested": 2000,
+          "completed": 2000,
+          "failed": 0,
+          "reads": 1589,
+          "writes": 411
+        },
+        "duration_seconds": 21.5666,
+        "throughput": {
+          "successful_operations_per_second": 92.7359,
+          "read_operations_per_second": 73.6787,
+          "write_operations_per_second": 19.0572
+        },
+        "latency_ms": {
+          "mean": 421.4916,
+          "min": 268.8137,
+          "max": 1695.0577
+        },
+        "errors": []
+      },
+      "neo4j": {
+        "concurrency": 40,
+        "total_operations": 2000,
+        "completed": 2000,
+        "failed": 0,
+        "reads": 1613,
+        "writes": 387,
+        "duration_seconds": 18.4736,
+        "throughput_ops_per_second": 108.2626,
+        "mean_latency_ms": 365.9487,
+        "min_latency_ms": 6.397,
+        "max_latency_ms": 2365.3806
+      },
+      "cognodb_throughput": 92.7359,
+      "neo4j_throughput": 108.2626,
+      "throughput_ratio_cognodb_vs_neo4j": 0.8565829750994342
+    }
+  }
+}

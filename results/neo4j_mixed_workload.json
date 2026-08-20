@@ -1,0 +1,55 @@
+{
+  "database": "Neo4j",
+  "configuration": {
+    "random_seed": 42,
+    "concurrency_levels": [
+      1,
+      10,
+      40
+    ],
+    "operations_per_client": 50,
+    "read_ratio": 0.8,
+    "write_ratio": 0.2
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "total_operations": 50,
+      "completed": 50,
+      "failed": 0,
+      "reads": 38,
+      "writes": 12,
+      "duration_seconds": 2.5901,
+      "throughput_ops_per_second": 19.3044,
+      "mean_latency_ms": 51.7436,
+      "min_latency_ms": 3.9927,
+      "max_latency_ms": 195.9543
+    },
+    {
+      "concurrency": 10,
+      "total_operations": 500,
+      "completed": 500,
+      "failed": 0,
+      "reads": 411,
+      "writes": 89,
+      "duration_seconds": 8.4905,
+      "throughput_ops_per_second": 58.8893,
+      "mean_latency_ms": 168.9647,
+      "min_latency_ms": 4.0101,
+      "max_latency_ms": 1989.2812
+    },
+    {
+      "concurrency": 40,
+      "total_operations": 2000,
+      "completed": 2000,
+      "failed": 0,
+      "reads": 1613,
+      "writes": 387,
+      "duration_seconds": 18.4736,
+      "throughput_ops_per_second": 108.2626,
+      "mean_latency_ms": 365.9487,
+      "min_latency_ms": 6.397,
+      "max_latency_ms": 2365.3806
+    }
+  ]
+}

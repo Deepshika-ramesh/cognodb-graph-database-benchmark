@@ -1,0 +1,32 @@
+{
+  "database": "Neo4j",
+  "configuration": {
+    "random_seed": 42,
+    "lookup_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "indexed_point_lookup": {
+      "p50_ms": 6.5572,
+      "p95_ms": 78.3992,
+      "mean_ms": 20.7234,
+      "min_ms": 3.6467,
+      "max_ms": 83.0511
+    },
+    "non_indexed_filtered_lookup": {
+      "p50_ms": 5.6522,
+      "p95_ms": 77.9706,
+      "mean_ms": 17.9929,
+      "min_ms": 3.3332,
+      "max_ms": 81.6255
+    },
+    "label_range_filtered_lookup": {
+      "p50_ms": 5.7443,
+      "p95_ms": 79.24,
+      "mean_ms": 20.0591,
+      "min_ms": 3.183,
+      "max_ms": 210.9699
+    }
+  }
+}

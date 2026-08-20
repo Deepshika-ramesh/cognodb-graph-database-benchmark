@@ -1,0 +1,32 @@
+{
+  "database": "Neo4j",
+  "configuration": {
+    "random_seed": 42,
+    "start_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "1-hop": {
+      "p50_ms": 4.827,
+      "p95_ms": 77.6923,
+      "mean_ms": 16.0949,
+      "min_ms": 2.7341,
+      "max_ms": 82.6478
+    },
+    "2-hop": {
+      "p50_ms": 4.5354,
+      "p95_ms": 76.8041,
+      "mean_ms": 13.5363,
+      "min_ms": 3.0862,
+      "max_ms": 84.4212
+    },
+    "3-hop": {
+      "p50_ms": 13.8696,
+      "p95_ms": 118.8524,
+      "mean_ms": 46.0183,
+      "min_ms": 2.7398,
+      "max_ms": 414.1828
+    }
+  }
+}
