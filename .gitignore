@@ -10,3 +10,8 @@ venv/
 # Raw downloaded dataset
 data/soc-pokec-relationships.txt
 data/soc-pokec-relationships.txt.gz
+data/kuzu_benchmark_db/
+data/kuzu_benchmark_db*
+data/*.db
+data/kuzu_db/
+test_kuzu_db/

@@ -1,0 +1,23 @@
+{
+  "database": "K\u00f9zu",
+  "configuration": {
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "node_count": {
+      "p50_ms": 0.6907,
+      "p95_ms": 1.2436,
+      "mean_ms": 0.7639,
+      "min_ms": 0.4194,
+      "max_ms": 2.5645
+    },
+    "relationship_type_group_by": {
+      "p50_ms": 25.2415,
+      "p95_ms": 36.8028,
+      "mean_ms": 26.691,
+      "min_ms": 20.2365,
+      "max_ms": 41.557
+    }
+  }
+}

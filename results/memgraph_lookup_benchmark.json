@@ -1,0 +1,32 @@
+{
+  "database": "Memgraph",
+  "configuration": {
+    "random_seed": 42,
+    "lookup_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "indexed_point_lookup": {
+      "p50_ms": 200.08,
+      "p95_ms": 249.4471,
+      "mean_ms": 184.3211,
+      "min_ms": 145.3098,
+      "max_ms": 262.1805
+    },
+    "non_indexed_filtered_lookup": {
+      "p50_ms": 157.091,
+      "p95_ms": 231.8176,
+      "mean_ms": 173.057,
+      "min_ms": 145.6403,
+      "max_ms": 273.6756
+    },
+    "label_range_filtered_lookup": {
+      "p50_ms": 204.269,
+      "p95_ms": 256.7133,
+      "mean_ms": 197.8147,
+      "min_ms": 148.6804,
+      "max_ms": 308.2962
+    }
+  }
+}

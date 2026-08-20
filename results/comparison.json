@@ -1,4 +1,11 @@
 {
+  "databases": [
+    "cognodb",
+    "neo4j",
+    "memgraph",
+    "falkordb",
+    "kuzu"
+  ],
   "dataset": {
     "nodes": 91489,
     "relationships": 200000
@@ -7,17 +14,35 @@
     "node_load": {
       "cognodb_seconds": 17.1198,
       "neo4j_seconds": 13.2015,
-      "cognodb_vs_neo4j_ratio": 1.296807181002159
+      "memgraph_seconds": 9.8182,
+      "falkordb_seconds": 2.4408,
+      "kuzu_seconds": 0.1642,
+      "cognodb_vs_neo4j_ratio": 1.296807181002159,
+      "cognodb_vs_memgraph_ratio": 1.7436801042961034,
+      "cognodb_vs_falkordb_ratio": 7.014011799410031,
+      "cognodb_vs_kuzu_ratio": 104.26187576126675
     },
     "relationship_load": {
       "cognodb_seconds": 43.5133,
       "neo4j_seconds": 37.8128,
-      "cognodb_vs_neo4j_ratio": 1.1507558287140862
+      "memgraph_seconds": 27.5452,
+      "falkordb_seconds": 28.5702,
+      "kuzu_seconds": 0.2422,
+      "cognodb_vs_neo4j_ratio": 1.1507558287140862,
+      "cognodb_vs_memgraph_ratio": 1.5797053570132,
+      "cognodb_vs_falkordb_ratio": 1.5230309903325843,
+      "cognodb_vs_kuzu_ratio": 179.6585466556565
     },
     "total_ingestion": {
       "cognodb_seconds": 60.6338,
       "neo4j_seconds": 51.0147,
-      "cognodb_vs_neo4j_ratio": 1.188555455584371
+      "memgraph_seconds": 37.3634,
+      "falkordb_seconds": 31.0109,
+      "kuzu_seconds": 0.4065,
+      "cognodb_vs_neo4j_ratio": 1.188555455584371,
+      "cognodb_vs_memgraph_ratio": 1.622812699058437,
+      "cognodb_vs_falkordb_ratio": 1.955241544102235,
+      "cognodb_vs_kuzu_ratio": 149.16063960639607
     }
   },
   "lookups": {
@@ -36,7 +61,31 @@
         "min": 3.6467,
         "max": 83.0511
       },
-      "p50_ratio_cognodb_vs_neo4j": 48.472884767888736
+      "memgraph": {
+        "p50": 200.08,
+        "p95": 249.4471,
+        "mean": 184.3211,
+        "min": 145.3098,
+        "max": 262.1805
+      },
+      "falkordb": {
+        "p50": 35.3894,
+        "p95": 47.4655,
+        "mean": 37.9677,
+        "min": 29.8304,
+        "max": 127.5308
+      },
+      "kuzu": {
+        "p50": 0.4365,
+        "p95": 0.6313,
+        "mean": 0.4487,
+        "min": 0.2567,
+        "max": 0.8764
+      },
+      "p50_ratio_cognodb_vs_neo4j": 48.472884767888736,
+      "p50_ratio_cognodb_vs_memgraph": 1.5885965613754498,
+      "p50_ratio_cognodb_vs_falkordb": 8.981401210531967,
+      "p50_ratio_cognodb_vs_kuzu": 728.1704467353952
     },
     "non_indexed_filtered_lookup": {
       "cognodb": {
@@ -53,7 +102,31 @@
         "min": 3.3332,
         "max": 81.6255
       },
-      "p50_ratio_cognodb_vs_neo4j": 88.89106896429709
+      "memgraph": {
+        "p50": 157.091,
+        "p95": 231.8176,
+        "mean": 173.057,
+        "min": 145.6403,
+        "max": 273.6756
+      },
+      "falkordb": {
+        "p50": 35.6173,
+        "p95": 46.2877,
+        "mean": 37.6403,
+        "min": 29.889,
+        "max": 54.7185
+      },
+      "kuzu": {
+        "p50": 0.4481,
+        "p95": 0.6514,
+        "mean": 0.4754,
+        "min": 0.2731,
+        "max": 1.4068
+      },
+      "p50_ratio_cognodb_vs_neo4j": 88.89106896429709,
+      "p50_ratio_cognodb_vs_memgraph": 3.1983379060544523,
+      "p50_ratio_cognodb_vs_falkordb": 14.106350004071055,
+      "p50_ratio_cognodb_vs_kuzu": 1121.2454809194376
     },
     "label_range_filtered_lookup": {
       "cognodb": {
@@ -70,7 +143,31 @@
         "min": 3.183,
         "max": 210.9699
       },
-      "p50_ratio_cognodb_vs_neo4j": 83.72426579391745
+      "memgraph": {
+        "p50": 204.269,
+        "p95": 256.7133,
+        "mean": 197.8147,
+        "min": 148.6804,
+        "max": 308.2962
+      },
+      "falkordb": {
+        "p50": 47.2419,
+        "p95": 58.2541,
+        "mean": 50.6988,
+        "min": 33.458,
+        "max": 300.9963
+      },
+      "kuzu": {
+        "p50": 1.7721,
+        "p95": 3.2278,
+        "mean": 1.9652,
+        "min": 1.068,
+        "max": 5.0635
+      },
+      "p50_ratio_cognodb_vs_neo4j": 83.72426579391745,
+      "p50_ratio_cognodb_vs_memgraph": 2.3544311667458104,
+      "p50_ratio_cognodb_vs_falkordb": 10.180312392177283,
+      "p50_ratio_cognodb_vs_kuzu": 271.3939958241634
     }
   },
   "read_traversal": {
@@ -89,7 +186,31 @@
         "min": 2.7341,
         "max": 82.6478
       },
-      "p50_ratio_cognodb_vs_neo4j": 63.126310337683854
+      "memgraph": {
+        "p50": 204.3952,
+        "p95": 255.3774,
+        "mean": 194.5428,
+        "min": 146.7199,
+        "max": 303.4753
+      },
+      "falkordb": {
+        "p50": 44.6907,
+        "p95": 53.1692,
+        "mean": 45.5439,
+        "min": 37.877,
+        "max": 74.2135
+      },
+      "kuzu": {
+        "p50": 1.9617,
+        "p95": 3.4585,
+        "mean": 2.0813,
+        "min": 1.204,
+        "max": 4.2231
+      },
+      "p50_ratio_cognodb_vs_neo4j": 63.126310337683854,
+      "p50_ratio_cognodb_vs_memgraph": 1.4907918581258268,
+      "p50_ratio_cognodb_vs_falkordb": 6.818212737773183,
+      "p50_ratio_cognodb_vs_kuzu": 155.32991792832746
     },
     "2-hop": {
       "cognodb": {
@@ -106,7 +227,31 @@
         "min": 3.0862,
         "max": 84.4212
       },
-      "p50_ratio_cognodb_vs_neo4j": 70.17504519998236
+      "memgraph": {
+        "p50": 204.2227,
+        "p95": 258.126,
+        "mean": 199.6794,
+        "min": 147.9812,
+        "max": 307.5201
+      },
+      "falkordb": {
+        "p50": 47.0181,
+        "p95": 70.4552,
+        "mean": 51.7417,
+        "min": 40.3029,
+        "max": 198.1958
+      },
+      "kuzu": {
+        "p50": 4.2798,
+        "p95": 5.9793,
+        "mean": 4.4304,
+        "min": 2.3916,
+        "max": 7.0069
+      },
+      "p50_ratio_cognodb_vs_neo4j": 70.17504519998236,
+      "p50_ratio_cognodb_vs_memgraph": 1.558455059109492,
+      "p50_ratio_cognodb_vs_falkordb": 6.769135715820078,
+      "p50_ratio_cognodb_vs_kuzu": 74.3660685078742
     },
     "3-hop": {
       "cognodb": {
@@ -123,7 +268,31 @@
         "min": 2.7398,
         "max": 414.1828
       },
-      "p50_ratio_cognodb_vs_neo4j": 31.7875785891446
+      "memgraph": {
+        "p50": 204.4574,
+        "p95": 257.1649,
+        "mean": 202.3626,
+        "min": 148.2499,
+        "max": 405.7967
+      },
+      "falkordb": {
+        "p50": 47.5264,
+        "p95": 63.7554,
+        "mean": 49.5951,
+        "min": 39.9538,
+        "max": 84.774
+      },
+      "kuzu": {
+        "p50": 8.8227,
+        "p95": 11.6155,
+        "mean": 8.8388,
+        "min": 4.8044,
+        "max": 14.061
+      },
+      "p50_ratio_cognodb_vs_neo4j": 31.7875785891446,
+      "p50_ratio_cognodb_vs_memgraph": 2.1563465054334054,
+      "p50_ratio_cognodb_vs_falkordb": 9.276549454618905,
+      "p50_ratio_cognodb_vs_kuzu": 49.97121062713229
     }
   },
   "aggregation": {
@@ -142,7 +311,31 @@
         "min": 2.4949,
         "max": 77.1107
       },
-      "p50_ratio_cognodb_vs_neo4j": 76.11815252416756
+      "memgraph": {
+        "p50": 204.6277,
+        "p95": 247.9909,
+        "mean": 201.1618,
+        "min": 158.948,
+        "max": 251.692
+      },
+      "falkordb": {
+        "p50": 49.0885,
+        "p95": 59.3001,
+        "mean": 49.9366,
+        "min": 32.6924,
+        "max": 96.3212
+      },
+      "kuzu": {
+        "p50": 0.6907,
+        "p95": 1.2436,
+        "mean": 0.7639,
+        "min": 0.4194,
+        "max": 2.5645
+      },
+      "p50_ratio_cognodb_vs_neo4j": 76.11815252416756,
+      "p50_ratio_cognodb_vs_memgraph": 1.4198986745196274,
+      "p50_ratio_cognodb_vs_falkordb": 5.91891379854752,
+      "p50_ratio_cognodb_vs_kuzu": 420.6610684812509
     },
     "relationship_type_group_by": {
       "cognodb": {
@@ -159,7 +352,31 @@
         "min": 28.2686,
         "max": 1110.7467
       },
-      "p50_ratio_cognodb_vs_neo4j": 12.643436628574554
+      "memgraph": {
+        "p50": 210.2876,
+        "p95": 255.8206,
+        "mean": 217.1682,
+        "min": 202.6943,
+        "max": 296.2083
+      },
+      "falkordb": {
+        "p50": 392.7639,
+        "p95": 455.5228,
+        "mean": 382.4639,
+        "min": 259.4152,
+        "max": 707.1438
+      },
+      "kuzu": {
+        "p50": 25.2415,
+        "p95": 36.8028,
+        "mean": 26.691,
+        "min": 20.2365,
+        "max": 41.557
+      },
+      "p50_ratio_cognodb_vs_neo4j": 12.643436628574554,
+      "p50_ratio_cognodb_vs_memgraph": 5.278161432248027,
+      "p50_ratio_cognodb_vs_falkordb": 2.825951926844601,
+      "p50_ratio_cognodb_vs_kuzu": 43.9725016342135
     }
   },
   "mixed_workload": {
@@ -186,6 +403,7 @@
         },
         "errors": []
       },
+      "cognodb_throughput": 3.1564,
       "neo4j": {
         "concurrency": 1,
         "total_operations": 50,
@@ -199,9 +417,53 @@
         "min_latency_ms": 3.9927,
         "max_latency_ms": 195.9543
       },
-      "cognodb_throughput": 3.1564,
       "neo4j_throughput": 19.3044,
-      "throughput_ratio_cognodb_vs_neo4j": 0.16350676529703073
+      "memgraph": {
+        "concurrency": 1,
+        "total_operations": 50,
+        "completed": 50,
+        "failed": 0,
+        "reads": 34,
+        "writes": 16,
+        "duration_seconds": 9.6249,
+        "throughput_ops_per_second": 5.1949,
+        "mean_latency_ms": 192.4297,
+        "min_latency_ms": 145.5188,
+        "max_latency_ms": 306.7053
+      },
+      "memgraph_throughput": 5.1949,
+      "falkordb": {
+        "concurrency": 1,
+        "total_operations": 50,
+        "completed": 50,
+        "failed": 0,
+        "reads": 34,
+        "writes": 16,
+        "duration_seconds": 2.9185,
+        "throughput_ops_per_second": 17.1319,
+        "mean_latency_ms": 58.2761,
+        "min_latency_ms": 46.7893,
+        "max_latency_ms": 129.1607
+      },
+      "falkordb_throughput": 17.1319,
+      "kuzu": {
+        "concurrency": 1,
+        "total_operations": 50,
+        "completed": 50,
+        "failed": 0,
+        "reads": 34,
+        "writes": 16,
+        "duration_seconds": 0.0793,
+        "throughput_ops_per_second": 630.4351,
+        "mean_latency_ms": 1.4948,
+        "min_latency_ms": 0.3779,
+        "max_latency_ms": 13.6015
+      },
+      "kuzu_throughput": 630.4351,
+      "throughput_ratio_cognodb_vs_neo4j": 0.16350676529703073,
+      "throughput_ratio_cognodb_vs_memgraph": 0.6075959113746174,
+      "throughput_ratio_cognodb_vs_falkordb": 0.1842410940993118,
+      "throughput_ratio_cognodb_vs_kuzu": 0.005006700927660912
     },
     "10": {
       "cognodb": {
@@ -226,6 +488,7 @@
         },
         "errors": []
       },
+      "cognodb_throughput": 30.4403,
       "neo4j": {
         "concurrency": 10,
         "total_operations": 500,
@@ -239,9 +502,53 @@
         "min_latency_ms": 4.0101,
         "max_latency_ms": 1989.2812
       },
-      "cognodb_throughput": 30.4403,
       "neo4j_throughput": 58.8893,
-      "throughput_ratio_cognodb_vs_neo4j": 0.5169071461199234
+      "memgraph": {
+        "concurrency": 10,
+        "total_operations": 500,
+        "completed": 500,
+        "failed": 0,
+        "reads": 407,
+        "writes": 93,
+        "duration_seconds": 8.7165,
+        "throughput_ops_per_second": 57.3626,
+        "mean_latency_ms": 172.4696,
+        "min_latency_ms": 140.1587,
+        "max_latency_ms": 984.9321
+      },
+      "memgraph_throughput": 57.3626,
+      "falkordb": {
+        "concurrency": 10,
+        "total_operations": 500,
+        "completed": 500,
+        "failed": 0,
+        "reads": 407,
+        "writes": 93,
+        "duration_seconds": 3.978,
+        "throughput_ops_per_second": 125.6912,
+        "mean_latency_ms": 78.4601,
+        "min_latency_ms": 35.0398,
+        "max_latency_ms": 2228.1427
+      },
+      "falkordb_throughput": 125.6912,
+      "kuzu": {
+        "concurrency": 10,
+        "total_operations": 500,
+        "completed": 441,
+        "failed": 59,
+        "reads": 407,
+        "writes": 93,
+        "duration_seconds": 0.1349,
+        "throughput_ops_per_second": 3269.4978,
+        "mean_latency_ms": 2.4969,
+        "min_latency_ms": 0.5002,
+        "max_latency_ms": 7.9088
+      },
+      "kuzu_throughput": 3269.4978,
+      "throughput_ratio_cognodb_vs_neo4j": 0.5169071461199234,
+      "throughput_ratio_cognodb_vs_memgraph": 0.5306645793600708,
+      "throughput_ratio_cognodb_vs_falkordb": 0.2421832236465242,
+      "throughput_ratio_cognodb_vs_kuzu": 0.009310390115570654
     },
     "40": {
       "cognodb": {
@@ -266,6 +573,7 @@
         },
         "errors": []
       },
+      "cognodb_throughput": 92.7359,
       "neo4j": {
         "concurrency": 40,
         "total_operations": 2000,
@@ -279,9 +587,53 @@
         "min_latency_ms": 6.397,
         "max_latency_ms": 2365.3806
       },
-      "cognodb_throughput": 92.7359,
       "neo4j_throughput": 108.2626,
-      "throughput_ratio_cognodb_vs_neo4j": 0.8565829750994342
+      "memgraph": {
+        "concurrency": 40,
+        "total_operations": 2000,
+        "completed": 2000,
+        "failed": 0,
+        "reads": 1608,
+        "writes": 392,
+        "duration_seconds": 8.6023,
+        "throughput_ops_per_second": 232.495,
+        "mean_latency_ms": 169.3608,
+        "min_latency_ms": 138.388,
+        "max_latency_ms": 977.6973
+      },
+      "memgraph_throughput": 232.495,
+      "falkordb": {
+        "concurrency": 40,
+        "total_operations": 2000,
+        "completed": 2000,
+        "failed": 0,
+        "reads": 1608,
+        "writes": 392,
+        "duration_seconds": 6.6296,
+        "throughput_ops_per_second": 301.6766,
+        "mean_latency_ms": 105.5775,
+        "min_latency_ms": 32.4119,
+        "max_latency_ms": 6617.0362
+      },
+      "falkordb_throughput": 301.6766,
+      "kuzu": {
+        "concurrency": 40,
+        "total_operations": 2000,
+        "completed": 1722,
+        "failed": 278,
+        "reads": 1608,
+        "writes": 392,
+        "duration_seconds": 0.3275,
+        "throughput_ops_per_second": 5257.6749,
+        "mean_latency_ms": 5.4829,
+        "min_latency_ms": 0.4022,
+        "max_latency_ms": 32.8442
+      },
+      "kuzu_throughput": 5257.6749,
+      "throughput_ratio_cognodb_vs_neo4j": 0.8565829750994342,
+      "throughput_ratio_cognodb_vs_memgraph": 0.39887266392825654,
+      "throughput_ratio_cognodb_vs_falkordb": 0.3074017010268612,
+      "throughput_ratio_cognodb_vs_kuzu": 0.017638195925731355
     }
   }
 }

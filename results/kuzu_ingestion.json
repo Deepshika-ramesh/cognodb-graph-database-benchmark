@@ -1,0 +1,28 @@
+{
+  "database": "K\u00f9zu",
+  "dataset": {
+    "nodes": 91489,
+    "relationships": 200000
+  },
+  "configuration": {
+    "engine": "K\u00f9zu In-Process Graph Database",
+    "storage_path": "C:\\Users\\Deepshika\\Desktop\\Deepshika\\cognodb-benchmark\\data\\kuzu_benchmark_db"
+  },
+  "timing_seconds": {
+    "node_load": 0.1642,
+    "relationship_load": 0.2422,
+    "total_ingestion": 0.4065
+  },
+  "throughput": {
+    "nodes_per_second": 557035.07,
+    "relationships_per_second": 825716.78,
+    "overall_nodes_per_second": 225089.22,
+    "overall_relationships_per_second": 492057.45
+  },
+  "validation": {
+    "nodes": 91489,
+    "relationships": 200000,
+    "nodes_match": true,
+    "relationships_match": true
+  }
+}

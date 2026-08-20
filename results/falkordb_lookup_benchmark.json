@@ -1,0 +1,32 @@
+{
+  "database": "FalkorDB",
+  "configuration": {
+    "random_seed": 42,
+    "lookup_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "indexed_point_lookup": {
+      "p50_ms": 35.3894,
+      "p95_ms": 47.4655,
+      "mean_ms": 37.9677,
+      "min_ms": 29.8304,
+      "max_ms": 127.5308
+    },
+    "non_indexed_filtered_lookup": {
+      "p50_ms": 35.6173,
+      "p95_ms": 46.2877,
+      "mean_ms": 37.6403,
+      "min_ms": 29.889,
+      "max_ms": 54.7185
+    },
+    "label_range_filtered_lookup": {
+      "p50_ms": 47.2419,
+      "p95_ms": 58.2541,
+      "mean_ms": 50.6988,
+      "min_ms": 33.458,
+      "max_ms": 300.9963
+    }
+  }
+}

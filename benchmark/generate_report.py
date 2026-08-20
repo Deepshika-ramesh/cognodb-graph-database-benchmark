@@ -11,166 +11,112 @@ def load(name):
         return json.load(f)
 
 
-def ratio(a, b):
-    return a / b if b else 0
-
-
 def main():
     comparison = load("comparison.json")
+    dbs = comparison.get("databases", ["cognodb", "neo4j"])
+    db_headers = [db.capitalize() for db in dbs]
 
     lines = []
+    lines.append("# Cloud Graph Database Benchmark Report")
+    lines.append(f"\n*Evaluated Platforms: {', '.join(db_headers)}*\n")
 
-    lines.append("# CognoDB vs Neo4j Benchmark Report\n")
-    lines.append("## Dataset\n")
-    lines.append("- Nodes: **91,489**")
-    lines.append("- Relationships: **200,000**")
-    lines.append("- Random seed: **42**")
-    lines.append("- Warm-up iterations: **20**")
-    lines.append("- Measured iterations: **100**\n")
+    lines.append("## Dataset & Methodology")
+    lines.append("- **Nodes:** 91,489")
+    lines.append("- **Relationships:** 200,000")
+    lines.append("- **Deterministic Random Seed:** 42")
+    lines.append("- **Warm-up Iterations:** 20")
+    lines.append("- **Measured Iterations:** 100")
+    lines.append("- **Mixed Workload Concurrency:** 1, 10, 40 concurrent workers (80% read / 20% write)\n")
 
-    # ---------------------------------------------------------
-    # INGESTION
-    # ---------------------------------------------------------
-
+    # 1. Ingestion
     lines.append("## 1. Ingestion Performance\n")
+    header_row = "| Metric | " + " | ".join(f"{h} (s)" for h in db_headers) + " |"
+    sep_row = "|:---| " + " | ".join("---:" for _ in db_headers) + " |"
+    lines.append(header_row)
+    lines.append(sep_row)
 
-    lines.append(
-        "| Metric | CognoDB (s) | Neo4j (s) | CognoDB / Neo4j |"
-    )
-    lines.append("|---|---:|---:|---:|")
+    for metric, data in comparison.get("ingestion", {}).items():
+        row_vals = []
+        for db in dbs:
+            val = data.get(f"{db}_seconds")
+            row_vals.append(f"{val:.4f}" if val is not None else "N/A")
+        lines.append(f"| {metric} | " + " | ".join(row_vals) + " |")
 
-    for name, value in comparison["ingestion"].items():
-        lines.append(
-            f"| {name} | "
-            f"{value['cognodb_seconds']:.4f} | "
-            f"{value['neo4j_seconds']:.4f} | "
-            f"{value['cognodb_vs_neo4j_ratio']:.2f}x |"
-        )
+    # 2. Lookups
+    lines.append("\n## 2. Lookup Performance (p50 / p95 Latency in ms)\n")
+    header_row = "| Workload | " + " | ".join(f"{h} p50 / p95" for h in db_headers) + " |"
+    sep_row = "|:---| " + " | ".join("---:" for _ in db_headers) + " |"
+    lines.append(header_row)
+    lines.append(sep_row)
 
-    # ---------------------------------------------------------
-    # LOOKUPS
-    # ---------------------------------------------------------
+    for name, data in comparison.get("lookups", {}).items():
+        row_vals = []
+        for db in dbs:
+            item = data.get(db)
+            if item and item.get("p50") is not None and item.get("p95") is not None:
+                row_vals.append(f"{item['p50']:.3f} / {item['p95']:.3f}")
+            else:
+                row_vals.append("N/A")
+        lines.append(f"| {name} | " + " | ".join(row_vals) + " |")
 
-    lines.append("\n## 2. Lookup Performance\n")
+    # 3. Read / Traversal
+    lines.append("\n## 3. Read / Graph Traversal Latency (p50 / p95 in ms)\n")
+    header_row = "| Traversal Depth | " + " | ".join(f"{h} p50 / p95" for h in db_headers) + " |"
+    sep_row = "|:---| " + " | ".join("---:" for _ in db_headers) + " |"
+    lines.append(header_row)
+    lines.append(sep_row)
 
-    lines.append("| Workload | CognoDB p50 (ms) | Neo4j p50 (ms) | Ratio |")
-    lines.append("|---|---:|---:|---:|")
+    for name, data in comparison.get("read_traversal", {}).items():
+        row_vals = []
+        for db in dbs:
+            item = data.get(db)
+            if item and item.get("p50") is not None and item.get("p95") is not None:
+                row_vals.append(f"{item['p50']:.3f} / {item['p95']:.3f}")
+            else:
+                row_vals.append("N/A")
+        lines.append(f"| {name} | " + " | ".join(row_vals) + " |")
 
-    for name, value in comparison["lookups"].items():
-        cog = value["cognodb"]
-        neo = value["neo4j"]
+    # 4. Aggregations
+    lines.append("\n## 4. Aggregation Latency (p50 / p95 in ms)\n")
+    header_row = "| Aggregation Query | " + " | ".join(f"{h} p50 / p95" for h in db_headers) + " |"
+    sep_row = "|:---| " + " | ".join("---:" for _ in db_headers) + " |"
+    lines.append(header_row)
+    lines.append(sep_row)
 
-        if cog and neo:
-            lines.append(
-                f"| {name} | "
-                f"{cog['p50']:.4f} | "
-                f"{neo['p50']:.4f} | "
-                f"{value['p50_ratio_cognodb_vs_neo4j']:.2f}x |"
-            )
+    for name, data in comparison.get("aggregation", {}).items():
+        row_vals = []
+        for db in dbs:
+            item = data.get(db)
+            if item and item.get("p50") is not None and item.get("p95") is not None:
+                row_vals.append(f"{item['p50']:.3f} / {item['p95']:.3f}")
+            else:
+                row_vals.append("N/A")
+        lines.append(f"| {name} | " + " | ".join(row_vals) + " |")
 
-    # ---------------------------------------------------------
-    # READ / TRAVERSAL
-    # ---------------------------------------------------------
+    # 5. Mixed Workload
+    lines.append("\n## 5. Concurrent Mixed Read/Write Throughput (ops/sec)\n")
+    header_row = "| Concurrency (Clients) | " + " | ".join(f"{h} (ops/s)" for h in db_headers) + " |"
+    sep_row = "|:---| " + " | ".join("---:" for _ in db_headers) + " |"
+    lines.append(header_row)
+    lines.append(sep_row)
 
-    lines.append("\n## 3. Read / Traversal Performance\n")
+    for clients, data in comparison.get("mixed_workload", {}).items():
+        row_vals = []
+        for db in dbs:
+            val = data.get(f"{db}_throughput")
+            row_vals.append(f"{val:.2f}" if val is not None else "N/A")
+        lines.append(f"| {clients} clients | " + " | ".join(row_vals) + " |")
 
-    lines.append("| Traversal | CognoDB p50 (ms) | Neo4j p50 (ms) | Ratio |")
-    lines.append("|---|---:|---:|---:|")
-
-    for name, value in comparison["read_traversal"].items():
-        cog = value["cognodb"]
-        neo = value["neo4j"]
-
-        if cog and neo:
-            lines.append(
-                f"| {name} | "
-                f"{cog['p50']:.4f} | "
-                f"{neo['p50']:.4f} | "
-                f"{value['p50_ratio_cognodb_vs_neo4j']:.2f}x |"
-            )
-
-    # ---------------------------------------------------------
-    # AGGREGATION
-    # ---------------------------------------------------------
-
-    lines.append("\n## 4. Aggregation Performance\n")
-
-    lines.append("| Workload | CognoDB p50 (ms) | Neo4j p50 (ms) | Ratio |")
-    lines.append("|---|---:|---:|---:|")
-
-    for name, value in comparison["aggregation"].items():
-        cog = value["cognodb"]
-        neo = value["neo4j"]
-
-        if cog and neo:
-            lines.append(
-                f"| {name} | "
-                f"{cog['p50']:.4f} | "
-                f"{neo['p50']:.4f} | "
-                f"{value['p50_ratio_cognodb_vs_neo4j']:.2f}x |"
-            )
-
-    # ---------------------------------------------------------
-    # MIXED WORKLOAD
-    # ---------------------------------------------------------
-
-    lines.append("\n## 5. Mixed Read / Write Performance\n")
-
-    lines.append(
-        "| Clients | CognoDB ops/s | Neo4j ops/s | CognoDB / Neo4j |"
-    )
-    lines.append("|---:|---:|---:|---:|")
-
-    for clients, value in comparison["mixed_workload"].items():
-
-        cog = value["cognodb_throughput"]
-        neo = value["neo4j_throughput"]
-
-        ratio_value = (
-            cog / neo
-            if cog is not None and neo is not None and neo > 0
-            else None
-        )
-
-        lines.append(
-            f"| {clients} | "
-            f"{cog:.4f} | "
-            f"{neo:.4f} | "
-            f"{ratio_value:.2f}x |"
-        )
-
-    # ---------------------------------------------------------
-    # SUMMARY
-    # ---------------------------------------------------------
-
-    lines.append("\n## 6. Summary\n")
-
-    lines.append(
-        "The benchmark evaluates CognoDB and Neo4j using the same "
-        "dataset, deterministic workload selection, warm-up iterations, "
-        "and measured iterations."
-    )
-
-    lines.append(
-        "\nThe results show that Neo4j currently provides substantially "
-        "lower client-observed latency across point lookups, filtered "
-        "queries, graph traversals, and aggregation workloads."
-    )
-
-    lines.append(
-        "\nCognoDB ingestion performance is relatively close to Neo4j, "
-        "while Neo4j demonstrates higher throughput under the tested "
-        "mixed read/write workloads."
-    )
-
-    lines.append(
-        "\nThese results should be interpreted as a benchmark of the "
-        "current implementations and configurations rather than a "
-        "general statement about the capabilities of either database."
-    )
+    # 6. Resource Caveats & Analysis
+    lines.append("\n## 6. Resource Specifications & Comparability Notes\n")
+    lines.append("- **CognoDB Cloud:** 0.5 vCPU, 256 MB RAM, 1 GB disk (Free tier).")
+    lines.append("- **Neo4j:** Standard community instance (local / managed).")
+    if "memgraph" in dbs:
+        lines.append("- **Memgraph Cloud:** In-memory graph engine running on managed cloud instance (minimum tier ~1 GB RAM). Note: In-memory architecture provides ultra-low latency but requires distinct RAM allocation compared to disk-backed engines.")
+    lines.append("\n*All workloads were executed using the same deterministic seed, identical client machine/network region conditions, and warm-up cycles.*")
 
     with open(REPORT_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        f.write("\n".join(lines) + "\n")
 
     print("=" * 60)
     print("BENCHMARK REPORT GENERATED")

@@ -1,0 +1,55 @@
+{
+  "database": "K\u00f9zu",
+  "configuration": {
+    "random_seed": 42,
+    "concurrency_levels": [
+      1,
+      10,
+      40
+    ],
+    "operations_per_client": 50,
+    "read_ratio": 0.8,
+    "write_ratio": 0.2
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "total_operations": 50,
+      "completed": 50,
+      "failed": 0,
+      "reads": 34,
+      "writes": 16,
+      "duration_seconds": 0.0793,
+      "throughput_ops_per_second": 630.4351,
+      "mean_latency_ms": 1.4948,
+      "min_latency_ms": 0.3779,
+      "max_latency_ms": 13.6015
+    },
+    {
+      "concurrency": 10,
+      "total_operations": 500,
+      "completed": 441,
+      "failed": 59,
+      "reads": 407,
+      "writes": 93,
+      "duration_seconds": 0.1349,
+      "throughput_ops_per_second": 3269.4978,
+      "mean_latency_ms": 2.4969,
+      "min_latency_ms": 0.5002,
+      "max_latency_ms": 7.9088
+    },
+    {
+      "concurrency": 40,
+      "total_operations": 2000,
+      "completed": 1722,
+      "failed": 278,
+      "reads": 1608,
+      "writes": 392,
+      "duration_seconds": 0.3275,
+      "throughput_ops_per_second": 5257.6749,
+      "mean_latency_ms": 5.4829,
+      "min_latency_ms": 0.4022,
+      "max_latency_ms": 32.8442
+    }
+  ]
+}

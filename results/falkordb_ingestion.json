@@ -1,0 +1,30 @@
+{
+  "database": "FalkorDB",
+  "dataset": {
+    "nodes": 91489,
+    "relationships": 200000
+  },
+  "configuration": {
+    "host": "r-6jissuruar.instance-9klitp5mm.hc-7up0crkyn.ap-south-1.aws.f2e0a955bb84.cloud",
+    "port": 57270,
+    "ssl": false,
+    "batch_size": 2000
+  },
+  "timing_seconds": {
+    "node_load": 2.4408,
+    "relationship_load": 28.5702,
+    "total_ingestion": 31.0109
+  },
+  "throughput": {
+    "nodes_per_second": 37483.71,
+    "relationships_per_second": 7000.31,
+    "overall_nodes_per_second": 2950.22,
+    "overall_relationships_per_second": 6449.34
+  },
+  "validation": {
+    "nodes": 91489,
+    "relationships": 200000,
+    "nodes_match": true,
+    "relationships_match": true
+  }
+}

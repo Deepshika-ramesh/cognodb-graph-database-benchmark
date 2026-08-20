@@ -1,0 +1,32 @@
+{
+  "database": "Memgraph",
+  "configuration": {
+    "random_seed": 42,
+    "start_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "1-hop": {
+      "p50_ms": 204.3952,
+      "p95_ms": 255.3774,
+      "mean_ms": 194.5428,
+      "min_ms": 146.7199,
+      "max_ms": 303.4753
+    },
+    "2-hop": {
+      "p50_ms": 204.2227,
+      "p95_ms": 258.126,
+      "mean_ms": 199.6794,
+      "min_ms": 147.9812,
+      "max_ms": 307.5201
+    },
+    "3-hop": {
+      "p50_ms": 204.4574,
+      "p95_ms": 257.1649,
+      "mean_ms": 202.3626,
+      "min_ms": 148.2499,
+      "max_ms": 405.7967
+    }
+  }
+}

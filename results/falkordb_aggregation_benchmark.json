@@ -1,0 +1,23 @@
+{
+  "database": "FalkorDB",
+  "configuration": {
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "node_count": {
+      "p50_ms": 49.0885,
+      "p95_ms": 59.3001,
+      "mean_ms": 49.9366,
+      "min_ms": 32.6924,
+      "max_ms": 96.3212
+    },
+    "relationship_type_group_by": {
+      "p50_ms": 392.7639,
+      "p95_ms": 455.5228,
+      "mean_ms": 382.4639,
+      "min_ms": 259.4152,
+      "max_ms": 707.1438
+    }
+  }
+}

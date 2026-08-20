@@ -1,0 +1,55 @@
+{
+  "database": "Memgraph",
+  "configuration": {
+    "random_seed": 42,
+    "concurrency_levels": [
+      1,
+      10,
+      40
+    ],
+    "operations_per_client": 50,
+    "read_ratio": 0.8,
+    "write_ratio": 0.2
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "total_operations": 50,
+      "completed": 50,
+      "failed": 0,
+      "reads": 34,
+      "writes": 16,
+      "duration_seconds": 9.6249,
+      "throughput_ops_per_second": 5.1949,
+      "mean_latency_ms": 192.4297,
+      "min_latency_ms": 145.5188,
+      "max_latency_ms": 306.7053
+    },
+    {
+      "concurrency": 10,
+      "total_operations": 500,
+      "completed": 500,
+      "failed": 0,
+      "reads": 407,
+      "writes": 93,
+      "duration_seconds": 8.7165,
+      "throughput_ops_per_second": 57.3626,
+      "mean_latency_ms": 172.4696,
+      "min_latency_ms": 140.1587,
+      "max_latency_ms": 984.9321
+    },
+    {
+      "concurrency": 40,
+      "total_operations": 2000,
+      "completed": 2000,
+      "failed": 0,
+      "reads": 1608,
+      "writes": 392,
+      "duration_seconds": 8.6023,
+      "throughput_ops_per_second": 232.495,
+      "mean_latency_ms": 169.3608,
+      "min_latency_ms": 138.388,
+      "max_latency_ms": 977.6973
+    }
+  ]
+}

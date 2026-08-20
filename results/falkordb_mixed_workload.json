@@ -1,0 +1,55 @@
+{
+  "database": "FalkorDB",
+  "configuration": {
+    "random_seed": 42,
+    "concurrency_levels": [
+      1,
+      10,
+      40
+    ],
+    "operations_per_client": 50,
+    "read_ratio": 0.8,
+    "write_ratio": 0.2
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "total_operations": 50,
+      "completed": 50,
+      "failed": 0,
+      "reads": 34,
+      "writes": 16,
+      "duration_seconds": 2.9185,
+      "throughput_ops_per_second": 17.1319,
+      "mean_latency_ms": 58.2761,
+      "min_latency_ms": 46.7893,
+      "max_latency_ms": 129.1607
+    },
+    {
+      "concurrency": 10,
+      "total_operations": 500,
+      "completed": 500,
+      "failed": 0,
+      "reads": 407,
+      "writes": 93,
+      "duration_seconds": 3.978,
+      "throughput_ops_per_second": 125.6912,
+      "mean_latency_ms": 78.4601,
+      "min_latency_ms": 35.0398,
+      "max_latency_ms": 2228.1427
+    },
+    {
+      "concurrency": 40,
+      "total_operations": 2000,
+      "completed": 2000,
+      "failed": 0,
+      "reads": 1608,
+      "writes": 392,
+      "duration_seconds": 6.6296,
+      "throughput_ops_per_second": 301.6766,
+      "mean_latency_ms": 105.5775,
+      "min_latency_ms": 32.4119,
+      "max_latency_ms": 6617.0362
+    }
+  ]
+}

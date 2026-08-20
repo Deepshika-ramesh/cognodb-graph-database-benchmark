@@ -1,0 +1,28 @@
+{
+  "database": "Memgraph",
+  "dataset": {
+    "nodes": 91489,
+    "relationships": 200000
+  },
+  "configuration": {
+    "batch_size": 2000,
+    "uri": "bolt+ssc://54.252.249.224:7687"
+  },
+  "timing_seconds": {
+    "node_load": 9.8182,
+    "relationship_load": 27.5452,
+    "total_ingestion": 37.3634
+  },
+  "throughput": {
+    "nodes_per_second": 9318.27,
+    "relationships_per_second": 7260.8,
+    "overall_nodes_per_second": 2448.63,
+    "overall_relationships_per_second": 5352.83
+  },
+  "validation": {
+    "nodes": 91489,
+    "relationships": 200000,
+    "nodes_match": true,
+    "relationships_match": true
+  }
+}

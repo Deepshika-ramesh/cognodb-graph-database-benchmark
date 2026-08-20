@@ -1,0 +1,32 @@
+{
+  "database": "K\u00f9zu",
+  "configuration": {
+    "random_seed": 42,
+    "start_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "1-hop": {
+      "p50_ms": 1.9617,
+      "p95_ms": 3.4585,
+      "mean_ms": 2.0813,
+      "min_ms": 1.204,
+      "max_ms": 4.2231
+    },
+    "2-hop": {
+      "p50_ms": 4.2798,
+      "p95_ms": 5.9793,
+      "mean_ms": 4.4304,
+      "min_ms": 2.3916,
+      "max_ms": 7.0069
+    },
+    "3-hop": {
+      "p50_ms": 8.8227,
+      "p95_ms": 11.6155,
+      "mean_ms": 8.8388,
+      "min_ms": 4.8044,
+      "max_ms": 14.061
+    }
+  }
+}

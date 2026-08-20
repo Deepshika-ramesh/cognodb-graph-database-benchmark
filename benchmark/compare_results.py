@@ -1,50 +1,27 @@
 import json
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = PROJECT_ROOT / "results"
 OUTPUT_FILE = RESULTS_DIR / "comparison.json"
 
+KNOWN_DATABASES = ["cognodb", "neo4j", "memgraph", "falkordb", "tigergraph", "arangodb", "kuzu"]
 
-FILES = {
-    "cognodb_ingestion": RESULTS_DIR / "cognodb_ingestion.json",
-    "neo4j_ingestion": RESULTS_DIR / "neo4j_ingestion.json",
-
-    "cognodb_lookup": RESULTS_DIR / "cognodb_lookup_benchmark.json",
-    "neo4j_lookup": RESULTS_DIR / "neo4j_lookup_benchmark.json",
-
-    "cognodb_read": RESULTS_DIR / "cognodb_read_benchmark.json",
-    "neo4j_read": RESULTS_DIR / "neo4j_read_benchmark.json",
-
-    "cognodb_aggregation": RESULTS_DIR / "cognodb_aggregation_benchmark.json",
-    "neo4j_aggregation": RESULTS_DIR / "neo4j_aggregation_benchmark.json",
-
-    "cognodb_mixed": RESULTS_DIR / "cognodb_mixed_workload.json",
-    "neo4j_mixed": RESULTS_DIR / "neo4j_mixed_workload.json",
-}
-
-
-# ============================================================
-# Helpers
-# ============================================================
 
 def load_json(path):
+    if not path.exists():
+        return None
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def get_workload(data, name):
-    """
-    Supports both:
-      - Neo4j format: benchmarks -> {name: {...}}
-      - CognoDB format: workloads -> [{workload: name, ...}]
-    """
+    if not data:
+        return None
 
-    # Neo4j format
+    # Standard / Neo4j / Memgraph format: benchmarks -> {name: {...}}
     if isinstance(data.get("benchmarks"), dict):
         benchmark = data["benchmarks"].get(name)
-
         if benchmark is not None:
             return {
                 "p50": benchmark.get("p50_ms"),
@@ -54,15 +31,12 @@ def get_workload(data, name):
                 "max": benchmark.get("max_ms"),
             }
 
-    # CognoDB format
+    # CognoDB format: workloads -> [{workload: name, ...}]
     if isinstance(data.get("workloads"), list):
         for workload in data["workloads"]:
-
             if workload.get("workload") != name:
                 continue
-
             latency = workload.get("latency_ms", {})
-
             return {
                 "p50": latency.get("p50"),
                 "p95": latency.get("p95"),
@@ -74,164 +48,102 @@ def get_workload(data, name):
     return None
 
 
-def print_latency(name, cog, neo):
-
-    print(f"\n{name}")
-
-    if cog is None:
-        print("  CognoDB: missing")
-        return
-
-    if neo is None:
-        print("  Neo4j: missing")
-        return
-
-    print(
-        f"  p50: CognoDB={cog['p50']:.4f} ms | "
-        f"Neo4j={neo['p50']:.4f} ms"
-    )
-
-    print(
-        f"  p95: CognoDB={cog['p95']:.4f} ms | "
-        f"Neo4j={neo['p95']:.4f} ms"
-    )
-
-
-def calculate_latency_ratio(cognodb, neo4j):
-
-    if not cognodb or not neo4j:
-        return None
-
-    if cognodb.get("p50") is None or neo4j.get("p50") is None:
-        return None
-
-    if neo4j["p50"] == 0:
-        return None
-
-    return cognodb["p50"] / neo4j["p50"]
-
-
 def get_mixed_results(data):
-
     results = {}
-
-    # CognoDB / Neo4j format
-    if isinstance(data.get("results"), list):
-
-        for item in data["results"]:
-
-            concurrency = item.get("concurrency")
-
-            if concurrency is not None:
-                results[str(concurrency)] = item
-
+    if not data:
         return results
 
-    # Fallback format
-    if isinstance(data.get("benchmarks"), dict):
+    if isinstance(data.get("results"), list):
+        for item in data["results"]:
+            concurrency = item.get("concurrency")
+            if concurrency is not None:
+                results[str(concurrency)] = item
+        return results
 
+    if isinstance(data.get("benchmarks"), dict):
         for key, value in data["benchmarks"].items():
             results[str(key)] = value
-
         return results
 
     return results
 
 
 def get_throughput(item):
-
     if item is None:
         return None
-
-    # CognoDB format
     throughput = item.get("throughput")
-
     if isinstance(throughput, dict):
-        value = throughput.get("successful_operations_per_second")
-        if isinstance(value, (int, float)):
-            return value
-
+        val = throughput.get("successful_operations_per_second")
+        if isinstance(val, (int, float)):
+            return val
     if isinstance(throughput, (int, float)):
         return throughput
-
-    # Neo4j format
-    value = item.get("throughput_ops_per_second")
-
-    if isinstance(value, (int, float)):
-        return value
-
+    val = item.get("throughput_ops_per_second")
+    if isinstance(val, (int, float)):
+        return val
     return None
 
 
-# ============================================================
-# Main
-# ============================================================
-
 def main():
-
     print("=" * 60)
-    print("CognoDB vs Neo4j Benchmark Comparison")
+    print("Multi-Database Graph Benchmark Comparison")
     print("=" * 60)
 
-    print("\nLoading benchmark results...")
+    # Detect present databases
+    active_dbs = []
+    for db in KNOWN_DATABASES:
+        # Check if at least ingestion or lookup exists
+        ing_file = RESULTS_DIR / f"{db}_ingestion.json"
+        if ing_file.exists():
+            active_dbs.append(db)
 
-    data = {}
+    print(f"Detected databases with benchmark results: {active_dbs}\n")
 
-    for name, path in FILES.items():
-
-        if not path.exists():
-            raise FileNotFoundError(
-                f"Missing result file: {path}"
-            )
-
-        data[name] = load_json(path)
-
-    print("All result files loaded successfully.")
+    # Load all database files
+    db_data = {}
+    for db in active_dbs:
+        db_data[db] = {
+            "ingestion": load_json(RESULTS_DIR / f"{db}_ingestion.json"),
+            "lookup": load_json(RESULTS_DIR / f"{db}_lookup_benchmark.json"),
+            "read": load_json(RESULTS_DIR / f"{db}_read_benchmark.json"),
+            "aggregation": load_json(RESULTS_DIR / f"{db}_aggregation_benchmark.json"),
+            "mixed": load_json(RESULTS_DIR / f"{db}_mixed_workload.json"),
+        }
 
     # ========================================================
-    # INGESTION
+    # 1. INGESTION
     # ========================================================
-
-    print("\n" + "-" * 60)
+    print("-" * 60)
     print("INGESTION")
     print("-" * 60)
 
-    cog_ing = data["cognodb_ingestion"]["timing_seconds"]
-    neo_ing = data["neo4j_ingestion"]["timing_seconds"]
-
     ingestion = {}
+    metrics = ["node_load", "relationship_load", "total_ingestion"]
 
-    for metric in [
-        "node_load",
-        "relationship_load",
-        "total_ingestion",
-    ]:
+    for metric in metrics:
+        metric_data = {}
+        for db in active_dbs:
+            ing = db_data[db]["ingestion"]
+            if ing and "timing_seconds" in ing and metric in ing["timing_seconds"]:
+                metric_data[f"{db}_seconds"] = ing["timing_seconds"][metric]
+            else:
+                metric_data[f"{db}_seconds"] = None
 
-        cog_value = cog_ing[metric]
-        neo_value = neo_ing[metric]
+        # CognoDB baseline comparisons
+        cog_val = metric_data.get("cognodb_seconds")
+        if cog_val is not None:
+            for db in active_dbs:
+                if db != "cognodb":
+                    target_val = metric_data.get(f"{db}_seconds")
+                    ratio = (cog_val / target_val) if target_val else None
+                    metric_data[f"cognodb_vs_{db}_ratio"] = ratio
 
-        ratio = (
-            cog_value / neo_value
-            if neo_value
-            else None
-        )
-
-        ingestion[metric] = {
-            "cognodb_seconds": cog_value,
-            "neo4j_seconds": neo_value,
-            "cognodb_vs_neo4j_ratio": ratio,
-        }
-
-        print(
-            f"{metric}: "
-            f"CognoDB={cog_value:.4f}s | "
-            f"Neo4j={neo_value:.4f}s"
-        )
+        ingestion[metric] = metric_data
+        print(f"  {metric}: " + " | ".join(f"{db.capitalize()}={metric_data.get(f'{db}_seconds')}s" for db in active_dbs))
 
     # ========================================================
-    # LOOKUPS
+    # 2. LOOKUPS
     # ========================================================
-
     print("\n" + "-" * 60)
     print("LOOKUPS")
     print("-" * 60)
@@ -243,219 +155,143 @@ def main():
     ]
 
     lookups = {}
-
     for name in lookup_names:
+        workload_data = {}
+        for db in active_dbs:
+            workload_data[db] = get_workload(db_data[db]["lookup"], name)
 
-        cog = get_workload(
-            data["cognodb_lookup"],
-            name
-        )
+        cog = workload_data.get("cognodb")
+        if cog and cog.get("p50") is not None:
+            for db in active_dbs:
+                if db != "cognodb":
+                    target = workload_data.get(db)
+                    ratio = (cog["p50"] / target["p50"]) if target and target.get("p50") else None
+                    workload_data[f"p50_ratio_cognodb_vs_{db}"] = ratio
 
-        neo = get_workload(
-            data["neo4j_lookup"],
-            name
-        )
-
-        print_latency(name, cog, neo)
-
-        lookups[name] = {
-            "cognodb": cog,
-            "neo4j": neo,
-            "p50_ratio_cognodb_vs_neo4j":
-                calculate_latency_ratio(cog, neo),
-        }
+        lookups[name] = workload_data
+        print(f"  {name}: " + " | ".join(
+            f"{db.capitalize()} p50={workload_data[db]['p50']:.4f}ms"
+            for db in active_dbs if workload_data.get(db) and workload_data[db].get("p50") is not None
+        ))
 
     # ========================================================
-    # READ / TRAVERSAL
+    # 3. READ / TRAVERSAL
     # ========================================================
-
     print("\n" + "-" * 60)
     print("READ / TRAVERSAL")
     print("-" * 60)
 
-    read_names = [
-        "1-hop",
-        "2-hop",
-        "3-hop",
-    ]
-
+    read_names = ["1-hop", "2-hop", "3-hop"]
     read_traversal = {}
 
     for name in read_names:
+        workload_data = {}
+        for db in active_dbs:
+            workload_data[db] = get_workload(db_data[db]["read"], name)
 
-        cog = get_workload(
-            data["cognodb_read"],
-            name
-        )
+        cog = workload_data.get("cognodb")
+        if cog and cog.get("p50") is not None:
+            for db in active_dbs:
+                if db != "cognodb":
+                    target = workload_data.get(db)
+                    ratio = (cog["p50"] / target["p50"]) if target and target.get("p50") else None
+                    workload_data[f"p50_ratio_cognodb_vs_{db}"] = ratio
 
-        neo = get_workload(
-            data["neo4j_read"],
-            name
-        )
-
-        print_latency(name, cog, neo)
-
-        read_traversal[name] = {
-            "cognodb": cog,
-            "neo4j": neo,
-            "p50_ratio_cognodb_vs_neo4j":
-                calculate_latency_ratio(cog, neo),
-        }
+        read_traversal[name] = workload_data
+        print(f"  {name}: " + " | ".join(
+            f"{db.capitalize()} p50={workload_data[db]['p50']:.4f}ms"
+            for db in active_dbs if workload_data.get(db) and workload_data[db].get("p50") is not None
+        ))
 
     # ========================================================
-    # AGGREGATION
+    # 4. AGGREGATION
     # ========================================================
-
     print("\n" + "-" * 60)
     print("AGGREGATION")
     print("-" * 60)
 
-    aggregation_names = [
-        "node_count",
-        "relationship_type_group_by",
-    ]
-
+    aggregation_names = ["node_count", "relationship_type_group_by"]
     aggregation = {}
 
     for name in aggregation_names:
+        workload_data = {}
+        for db in active_dbs:
+            workload_data[db] = get_workload(db_data[db]["aggregation"], name)
 
-        cog = get_workload(
-            data["cognodb_aggregation"],
-            name
-        )
+        cog = workload_data.get("cognodb")
+        if cog and cog.get("p50") is not None:
+            for db in active_dbs:
+                if db != "cognodb":
+                    target = workload_data.get(db)
+                    ratio = (cog["p50"] / target["p50"]) if target and target.get("p50") else None
+                    workload_data[f"p50_ratio_cognodb_vs_{db}"] = ratio
 
-        neo = get_workload(
-            data["neo4j_aggregation"],
-            name
-        )
-
-        print_latency(name, cog, neo)
-
-        aggregation[name] = {
-            "cognodb": cog,
-            "neo4j": neo,
-            "p50_ratio_cognodb_vs_neo4j":
-                calculate_latency_ratio(cog, neo),
-        }
+        aggregation[name] = workload_data
+        print(f"  {name}: " + " | ".join(
+            f"{db.capitalize()} p50={workload_data[db]['p50']:.4f}ms"
+            for db in active_dbs if workload_data.get(db) and workload_data[db].get("p50") is not None
+        ))
 
     # ========================================================
-    # MIXED WORKLOAD
+    # 5. MIXED WORKLOAD
     # ========================================================
-
     print("\n" + "-" * 60)
     print("MIXED READ / WRITE")
     print("-" * 60)
 
-    cog_mixed = get_mixed_results(
-        data["cognodb_mixed"]
-    )
+    db_mixed = {db: get_mixed_results(db_data[db]["mixed"]) for db in active_dbs}
+    all_levels = set()
+    for m in db_mixed.values():
+        all_levels.update(m.keys())
 
-    neo_mixed = get_mixed_results(
-        data["neo4j_mixed"]
-    )
-
+    concurrency_levels = sorted(all_levels, key=lambda x: int(x))
     mixed_workload = {}
 
-    concurrency_levels = sorted(
-        set(cog_mixed.keys()) |
-        set(neo_mixed.keys()),
-        key=lambda x: int(x)
-    )
-
     for level in concurrency_levels:
+        level_data = {}
+        for db in active_dbs:
+            item = db_mixed[db].get(level)
+            tp = get_throughput(item)
+            level_data[db] = item
+            level_data[f"{db}_throughput"] = tp
 
-        cog_item = cog_mixed.get(level)
-        neo_item = neo_mixed.get(level)
+        cog_tp = level_data.get("cognodb_throughput")
+        if cog_tp is not None:
+            for db in active_dbs:
+                if db != "cognodb":
+                    target_tp = level_data.get(f"{db}_throughput")
+                    ratio = (cog_tp / target_tp) if target_tp and target_tp > 0 else None
+                    level_data[f"throughput_ratio_cognodb_vs_{db}"] = ratio
 
-        cog_throughput = get_throughput(cog_item)
-        neo_throughput = get_throughput(neo_item)
-
-        print(f"\n{level} clients")
-
-        print(
-            "  CognoDB throughput: "
-            + (
-                f"{cog_throughput:.4f} ops/sec"
-                if cog_throughput is not None
-                else "unavailable"
-            )
-        )
-
-        print(
-            "  Neo4j throughput:   "
-            + (
-                f"{neo_throughput:.4f} ops/sec"
-                if neo_throughput is not None
-                else "unavailable"
-            )
-        )
-
-        throughput_ratio = None
-
-        if (
-            cog_throughput is not None
-            and neo_throughput is not None
-            and neo_throughput > 0
-        ):
-            throughput_ratio = (
-                cog_throughput / neo_throughput
-            )
-
-        mixed_workload[level] = {
-            "cognodb": cog_item,
-            "neo4j": neo_item,
-            "cognodb_throughput":
-                cog_throughput,
-            "neo4j_throughput":
-                neo_throughput,
-            "throughput_ratio_cognodb_vs_neo4j":
-                throughput_ratio,
-        }
+        mixed_workload[level] = level_data
+        print(f"  {level} clients: " + " | ".join(
+            f"{db.capitalize()}={level_data.get(f'{db}_throughput'):.2f} ops/s"
+            for db in active_dbs if level_data.get(f'{db}_throughput') is not None
+        ))
 
     # ========================================================
     # SUMMARY
     # ========================================================
-
     summary = {
+        "databases": active_dbs,
         "dataset": {
             "nodes": 91489,
             "relationships": 200000,
         },
-
         "ingestion": ingestion,
-
         "lookups": lookups,
-
         "read_traversal": read_traversal,
-
         "aggregation": aggregation,
-
         "mixed_workload": mixed_workload,
     }
 
-    # ========================================================
-    # Save
-    # ========================================================
-
-    with open(
-        OUTPUT_FILE,
-        "w",
-        encoding="utf-8"
-    ) as f:
-
-        json.dump(
-            summary,
-            f,
-            indent=2
-        )
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
 
     print("\n" + "=" * 60)
-    print("COMPARISON COMPLETE")
+    print(f"COMPARISON COMPLETE ({len(active_dbs)} databases aggregated)")
     print("=" * 60)
-
-    print(
-        f"Comparison saved to:\n{OUTPUT_FILE}"
-    )
+    print(f"Saved to: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

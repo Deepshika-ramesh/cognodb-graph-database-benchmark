@@ -1,0 +1,32 @@
+{
+  "database": "FalkorDB",
+  "configuration": {
+    "random_seed": 42,
+    "start_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "1-hop": {
+      "p50_ms": 44.6907,
+      "p95_ms": 53.1692,
+      "mean_ms": 45.5439,
+      "min_ms": 37.877,
+      "max_ms": 74.2135
+    },
+    "2-hop": {
+      "p50_ms": 47.0181,
+      "p95_ms": 70.4552,
+      "mean_ms": 51.7417,
+      "min_ms": 40.3029,
+      "max_ms": 198.1958
+    },
+    "3-hop": {
+      "p50_ms": 47.5264,
+      "p95_ms": 63.7554,
+      "mean_ms": 49.5951,
+      "min_ms": 39.9538,
+      "max_ms": 84.774
+    }
+  }
+}

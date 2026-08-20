@@ -3,3 +3,8 @@ python-dotenv
 pandas
 numpy
 psutil
+falkordb
+kuzu
+python-arango
+redis
+requests

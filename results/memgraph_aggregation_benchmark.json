@@ -1,0 +1,23 @@
+{
+  "database": "Memgraph",
+  "configuration": {
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "node_count": {
+      "p50_ms": 204.6277,
+      "p95_ms": 247.9909,
+      "mean_ms": 201.1618,
+      "min_ms": 158.948,
+      "max_ms": 251.692
+    },
+    "relationship_type_group_by": {
+      "p50_ms": 210.2876,
+      "p95_ms": 255.8206,
+      "mean_ms": 217.1682,
+      "min_ms": 202.6943,
+      "max_ms": 296.2083
+    }
+  }
+}

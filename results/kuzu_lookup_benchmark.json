@@ -1,0 +1,32 @@
+{
+  "database": "K\u00f9zu",
+  "configuration": {
+    "random_seed": 42,
+    "lookup_nodes": 100,
+    "warmup_iterations": 20,
+    "measured_iterations": 100
+  },
+  "benchmarks": {
+    "indexed_point_lookup": {
+      "p50_ms": 0.4365,
+      "p95_ms": 0.6313,
+      "mean_ms": 0.4487,
+      "min_ms": 0.2567,
+      "max_ms": 0.8764
+    },
+    "non_indexed_filtered_lookup": {
+      "p50_ms": 0.4481,
+      "p95_ms": 0.6514,
+      "mean_ms": 0.4754,
+      "min_ms": 0.2731,
+      "max_ms": 1.4068
+    },
+    "label_range_filtered_lookup": {
+      "p50_ms": 1.7721,
+      "p95_ms": 3.2278,
+      "mean_ms": 1.9652,
+      "min_ms": 1.068,
+      "max_ms": 5.0635
+    }
+  }
+}
